@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1_odev2.vucut_indeksi"
+             Title="Vücut Kitle İndeksi"
+             Background="LightGreen">
+
+    <VerticalStackLayout Padding="20" > 
+
+
+        <Label Text="Vki = kg/(boy*boy)"
+               FontAttributes="Bold"
+               FontSize="Header"
+               TextColor="DarkGreen"
+               HorizontalTextAlignment="Center"/>
+
+
+
+        <!-- Boy Slider -->
+        <HorizontalStackLayout Spacing="25">
+            <Label Text="Boy (cm):" FontSize="18"/>
+            <Label Text="{Binding Source={x:Reference slboy}, Path=Value, StringFormat='      {0:F0}    cm'}" />
+            <Slider x:Name="slboy" Minimum="100" Maximum="220" Value="170"  WidthRequest="500" ValueChanged="OnSliderValueChanged" HorizontalOptions="Center"/>
+        </HorizontalStackLayout>
+        
+
+        <!-- Kilo Slider -->
+        <HorizontalStackLayout Spacing="25">
+            <Label Text="Kilo (kg):" FontSize="18"/>
+            <Label Text="{Binding Source={x:Reference slkilo}, Path=Value, StringFormat='        {0:F0}    kg'}" />
+            <Slider x:Name="slkilo" Minimum="30" Maximum="200" Value="70"  WidthRequest="500" ValueChanged="OnSliderValueChanged" HorizontalOptions="Center" />
+        </HorizontalStackLayout>
+        
+
+
+
+        <!-- Sonuç -->
+        <Label x:Name="ResultLabel" FontSize="18" TextColor="DarkGreen"/>
+
+    </VerticalStackLayout>
+</ContentPage>

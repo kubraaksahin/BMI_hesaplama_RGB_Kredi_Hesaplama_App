@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1_odev2.renkSecici"
+             Title="RGB Renk Ayarı">
+    
+    <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Arka plan renk kodu -->
+            <Label x:Name="ColorCodeLabel"
+               FontSize="20"
+               HorizontalOptions="Center"
+               Text="#000000" />
+
+            <!-- Kırmızı Slider -->
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="Kırmızı" WidthRequest="80"/>
+                <Slider x:Name="slRed" Minimum="0" Maximum="255" Value="0" ValueChanged="OnColorChanged" WidthRequest="200"/>
+                <Label Text="{Binding Source={x:Reference slRed}, Path=Value, StringFormat='{0:F0}'}"/>
+            </HorizontalStackLayout>
+
+            <!-- Yeşil Slider -->
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="Yeşil" WidthRequest="80"/>
+                <Slider x:Name="slGreen" Minimum="0" Maximum="255" Value="0" ValueChanged="OnColorChanged" WidthRequest="200"/>
+                <Label Text="{Binding Source={x:Reference slGreen}, Path=Value, StringFormat='{0:F0}'}"/>
+            </HorizontalStackLayout>
+
+            <!-- Mavi Slider -->
+            <HorizontalStackLayout Spacing="10">
+
+            <Label Text="Mavi" WidthRequest="80"/>
+            <Slider x:Name="slBlue" Minimum="0" Maximum="255" Value="0" ValueChanged="OnColorChanged" WidthRequest="200"/>
+            <Label Text="{Binding Source={x:Reference slBlue}, Path=Value, StringFormat='{0:F0}'}"/>
+            </HorizontalStackLayout>
+
+            <!-- Butonlar -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
+            <Button Text="Kopyala" Clicked="OnCopyClicked"/>
+            <Button Text="Rastgele Renk" Clicked="OnRandomClicked"/>
+            </HorizontalStackLayout>
+
+
+    </VerticalStackLayout>
+</ContentPage>
