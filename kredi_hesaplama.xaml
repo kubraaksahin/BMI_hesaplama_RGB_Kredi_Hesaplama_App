@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1_odev2.kredi_hesaplama"
+             Title="Kredi Hesaplama"
+             BackgroundColor="LightBlue">
+
+    <ContentPage.Resources>
+
+
+        <!--Label Stili -->
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextColor" Value="#333333"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="HorizontalOptions" Value="Start"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+
+        <!--Entry Stili -->
+        <Style TargetType="Entry">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="TextColor" Value="#000000"/>
+            <Setter Property="PlaceholderColor" Value="#888888"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+
+        <!--Button Stili -->
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="DarkBlue"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="HorizontalOptions" Value="End"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Margin" Value="10"/>
+        </Style>
+
+        <!--Picker Stili -->
+        <Style TargetType="Picker">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="TextColor" Value="#000000"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+
+    </ContentPage.Resources>
+    <VerticalStackLayout Padding="20">
+
+        <!--Kredi türü seçme-->
+        <Label Text="Kredi Türü:" />
+        <Picker x:Name="CategoryPicker" Title="Seçiniz">
+            <Picker.Items>
+                <x:String>İhtiyaç</x:String>
+                <x:String>Konut</x:String>
+                <x:String>Taşıt</x:String>
+                <x:String>Ticari</x:String>
+            </Picker.Items>
+        </Picker>
+        <!--kredi tutarı belirleme-->
+        <Label Text="Kredi Tutarı (TL):" />
+        <Entry x:Name="EntryTutar" Placeholder="Tutar"
+               Keyboard="Numeric"/>
+        <!--faiz oranı belirleme-->
+        <Label Text="Faiz Oranı (%):" />
+        <Entry  x:Name="EntryOran" Placeholder="Oran"
+               Keyboard="Numeric"/>
+        <!--slider ile vade belirleme-->
+        <HorizontalStackLayout>
+
+            <Label Text="Vade:"/>
+            <Label Text="{Binding Source={x:Reference EntryVade}, Path=Value, StringFormat='{0:F0} Ay'}" />
+        </HorizontalStackLayout>
+
+        <Slider x:Name="EntryVade" Minimum="1" Maximum="120"/>
+
+        <!--Kullanıcıdan aldığı bilgileri hesaplayan butonu-->
+        <Button Text="Hesapla" Clicked="hesaplaClicked"/>
+
+
+        <!-- Sonuçlar -->
+       <Label x:Name="MonthlyPaymentLabel" Text="Aylık Taksit:" />
+       <Label x:Name="TotalPaymentLabel" Text="Toplam Ödeme:" />
+       <Label x:Name="InterestLabel" Text="Toplam Faiz:" />
+
+
+
+    </VerticalStackLayout>
+</ContentPage>
